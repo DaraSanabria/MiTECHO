@@ -112,6 +112,14 @@
   .obj b{font-family:var(--font-display);font-weight:600;font-size:13.5px;display:block;line-height:1.3}
   .obj small{color:var(--ink-3);font-size:11.5px}
   .obj .obj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .bases{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .bchip{border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 13px;font:inherit;font-size:13px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;gap:7px}
+  .bchip:hover{border-color:var(--border-strong)}
+  .bchip.on{border-color:var(--celeste);background:var(--accent-soft);color:var(--ink)}
+  .bchip .cnt{background:var(--surface-sunken);border-radius:20px;padding:0 7px;font-size:11px}
+  .vdot{width:9px;height:9px;border-radius:50%}
+  .otag--base{background:color-mix(in srgb,var(--bc) 16%,transparent)!important;color:var(--ink)!important;font-weight:700}
+  .obj-by{display:block;color:var(--ink-3);font-size:11px;margin-top:4px}
   .obj .otag{font-size:10.5px;background:var(--surface-sunken);color:var(--ink-2);border-radius:12px;padding:2px 8px}
 
   .estado{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 11px;font-size:11.5px;font-weight:700;white-space:nowrap}
@@ -231,7 +239,11 @@
         <a href="comunicaciones-enviadas.html" class="is-active">Comunicaciones enviadas</a>
       </div>
       <a class="nav__item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Campañas</a>
-      <a class="nav__item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>Personas</a>
+      <a class="nav__item" href="#" aria-expanded="false" onclick="event.preventDefault();var s=this.nextElementSibling,o=s.style.display==='none';s.style.display=o?'flex':'none';this.setAttribute('aria-expanded',o);this.querySelector('.nav__chev').textContent=o?'▴':'▾'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>Personas<span class="nav__chev" style="margin-left:auto;font-size:16px;opacity:.75">▾</span></a>
+      <div class="nav__sub" style="display:none">
+        <a href="corporativos.html">Voluntariado corporativo</a>
+        <a href="alumni.html">Comunidad Alumni</a>
+      </div>
       <a class="nav__item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Estadísticas</a>
       <a class="nav__item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a7 7 0 0 0 .1-3l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14 2h-4l-.6 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2L10 22h4l.6-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4z"/></svg>Configuración</a>
       <a class="nav__item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Reportes</a>
@@ -263,6 +275,7 @@
 
       <div class="kpis" id="kpis"></div>
 
+      <div class="bases" id="bases" role="tablist" aria-label="Base"></div>
       <div class="tabs" id="tabs"></div>
 
       <div class="panel">
@@ -309,16 +322,26 @@ const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 /* ---------- datos de ejemplo ---------- */
 let ROWS=[
-  {id:1,fecha:'24/09/2026',hora:'10:42',canal:'whatsapp',objetivo:'Sumate a la jornada de este sábado',audiencia:'Voluntariado · Movilizada',paises:'Venezuela',dest:8240,ok:3120,err:41,estado:'proceso',aperturas:1990,clics:512,conv:74,seg:[['Perfil','Voluntariado'],['Base','Movilizada'],['Última movilización','Últimos 6 meses'],['Sede','Caracas · Maracaibo'],['Rango etario','18 a 30']]},
-  {id:2,fecha:'24/09/2026',hora:'09:15',canal:'email',objetivo:'Construcción de módulos de emergencia',audiencia:'Todos',paises:'Venezuela',dest:11318,ok:6240,err:180,estado:'detenido',aperturas:2110,clics:430,conv:33,seg:[['Perfil','Voluntariado + Equipo fijo + Coordinadores'],['Filtros','Sin filtros adicionales']]},
-  {id:3,fecha:'23/09/2026',hora:'18:02',canal:'whatsapp',objetivo:'Difundí la campaña de invierno',audiencia:'Comunicación masiva · Base histórica',paises:'Venezuela',dest:15600,ok:0,err:0,estado:'cola',aperturas:0,clics:0,conv:0,seg:[['Objetivo','Comunicación masiva'],['Perfil','Voluntariado'],['Base','Base histórica']]},
-  {id:4,fecha:'21/09/2026',hora:'15:32',canal:'email',objetivo:'Sé parte del Staff de Construcción de TECHO Venezuela',audiencia:'Coord. de gestión',paises:'Venezuela',dest:17,ok:17,err:0,estado:'culminado',aperturas:12,clics:5,conv:3,seg:[['Perfil','Coordinadores'],['Equipo','Gestión'],['Participaciones','5 o más']]},
-  {id:5,fecha:'21/09/2026',hora:'15:29',canal:'email',objetivo:'Voluntariado 2026',audiencia:'Coordinadores',paises:'Venezuela',dest:8,ok:8,err:0,estado:'culminado',aperturas:6,clics:3,conv:1,seg:[['Perfil','Coordinadores']]},
-  {id:6,fecha:'03/09/2026',hora:'21:18',canal:'push',objetivo:'Construcción de módulos de emergencia',audiencia:'Todos',paises:'Venezuela',dest:50,ok:50,err:0,estado:'culminado',aperturas:31,clics:9,conv:2,seg:[['Perfil','Todos'],['Tipo de actividad','Construcción']]},
-  {id:7,fecha:'03/09/2026',hora:'21:15',canal:'email',objetivo:'Construcción de módulos de emergencia',audiencia:'Todos',paises:'Venezuela',dest:11318,ok:0,err:11318,estado:'fallo',aperturas:0,clics:0,conv:0,seg:[['Perfil','Todos'],['Filtros','Sin filtros adicionales']]},
-  {id:8,fecha:'03/09/2026',hora:'13:28',canal:'push',objetivo:'Construcción de módulos de emergencia',audiencia:'Todos',paises:'Venezuela',dest:49,ok:49,err:0,estado:'culminado',aperturas:28,clics:11,conv:4,seg:[['Perfil','Todos'],['Tipo de actividad','Construcción']]}
+  {id:31,base:'alumni',by:'Desarrollo de Fondos',fecha:'23/09/2026',hora:'18:00',canal:'email',objetivo:'Invitación a encuentro Alumni Caracas',audiencia:'Comunidad Alumni · Caracas',paises:'Venezuela',dest:38,ok:38,err:0,estado:'culminado',aperturas:29,clics:17,conv:12,convL:'confirmó asistencia',seg:[['Base','Comunidad Alumni'],['Sede','Caracas']]},
+  {id:32,base:'alumni',by:'Desarrollo de Fondos',fecha:'10/09/2026',hora:'09:00',canal:'email',objetivo:'Bienvenida a la Comunidad Alumni',audiencia:'Ex equipo permanente · salidas del mes',paises:'Venezuela',dest:7,ok:7,err:0,estado:'culminado',aperturas:6,clics:4,conv:2,convL:'se hizo socio',seg:[['Base','Comunidad Alumni'],['Origen','Ex equipo permanente'],['Evaluación de salida','Quiere seguir en la comunidad']]},
+  {id:21,base:'corporativo',by:'Desarrollo de Fondos',fecha:'25/09/2026',hora:'10:00',canal:'email',objetivo:'Evalúa tu jornada en Barquisimeto',audiencia:'Evaluación · enlace personal',paises:'Grupo Solar · TelcoNet',dest:71,ok:71,err:0,estado:'culminado',aperturas:52,clics:44,conv:38,convL:'respondió',seg:[['Base','Voluntariado corporativo'],['Actividad','Construcción Barquisimeto · Sep 2026'],['Empresas','Grupo Solar · TelcoNet'],['Asistencia','Asistió']]},
+  {id:22,base:'corporativo',by:'Desarrollo de Fondos',fecha:'25/09/2026',hora:'09:30',canal:'whatsapp',objetivo:'Recordatorio: evalúa tu jornada',audiencia:'Evaluación · recordatorio pagado',paises:'Porsche',dest:24,ok:9,err:0,estado:'proceso',aperturas:7,clics:5,conv:3,convL:'respondió',costo:0.27,seg:[['Base','Voluntariado corporativo'],['Actividad','Jornada comunitaria Maracaibo · Sep 2026'],['Empresa','Porsche'],['Filtro','No respondieron el correo en 48 h']]},
+  {id:23,base:'corporativo',by:'Desarrollo de Fondos',fecha:'22/09/2026',hora:'11:15',canal:'email',objetivo:'Gracias por construir con TECHO: ¿seguimos juntos?',audiencia:'Invitación a socios',paises:'Grupo Solar · Minera Sur · TelcoNet',dest:22,ok:22,err:0,estado:'culminado',aperturas:19,clics:13,conv:5,convL:'se hizo socio',seg:[['Base','Voluntariado corporativo'],['Etapa hacia socio','Interesado en socio'],['Plantilla','Bienvenida a socios']]},
+  {id:24,base:'corporativo',by:'Alianzas',fecha:'19/09/2026',hora:'16:40',canal:'email',objetivo:'Tus horas de voluntariado con TECHO',audiencia:'Agradecimiento + horas',paises:'Grupo Solar',dest:52,ok:51,err:1,estado:'culminado',aperturas:40,clics:12,conv:0,convL:'—',seg:[['Base','Voluntariado corporativo'],['Empresa','Grupo Solar'],['Actividad','Construcción Barquisimeto · Sep 2026']]},
+  {id:25,base:'socios',by:'Desarrollo de Fondos',fecha:'20/09/2026',hora:'12:00',canal:'email',objetivo:'¡Bienvenida a la comunidad de socios!',audiencia:'Socios nuevos · origen corporativo',paises:'Venezuela',dest:6,ok:6,err:0,estado:'culminado',aperturas:6,clics:4,conv:0,convL:'—',seg:[['Base','Socios'],['Alta','Últimos 30 días'],['Origen','Voluntariado corporativo']]},
+  {id:26,base:'socios',by:'Desarrollo de Fondos',fecha:'01/09/2026',hora:'10:00',canal:'email',objetivo:'Así se usó tu aporte este semestre',audiencia:'Socios activos',paises:'Venezuela',dest:1240,ok:1231,err:9,estado:'culminado',aperturas:702,clics:188,conv:14,convL:'subió su aporte',seg:[['Base','Socios'],['Estado','Activos']]},
+  {id:1,base:'voluntariado',by:'Voluntariado',fecha:'24/09/2026',hora:'10:42',canal:'whatsapp',objetivo:'Sumate a la jornada de este sábado',audiencia:'Voluntariado · Movilizada',paises:'Venezuela',dest:8240,ok:3120,err:41,estado:'proceso',aperturas:1990,clics:512,conv:74,seg:[['Perfil','Voluntariado'],['Base','Movilizada'],['Última movilización','Últimos 6 meses'],['Sede','Caracas · Maracaibo'],['Rango etario','18 a 30']]},
+  {id:2,base:'voluntariado',by:'Voluntariado',fecha:'24/09/2026',hora:'09:15',canal:'email',objetivo:'Construcción de módulos de emergencia',audiencia:'Todos',paises:'Venezuela',dest:11318,ok:6240,err:180,estado:'detenido',aperturas:2110,clics:430,conv:33,seg:[['Perfil','Voluntariado + Equipo fijo + Coordinadores'],['Filtros','Sin filtros adicionales']]},
+  {id:3,base:'voluntariado',by:'Voluntariado',fecha:'23/09/2026',hora:'18:02',canal:'whatsapp',objetivo:'Difundí la campaña de invierno',audiencia:'Comunicación masiva · Base histórica',paises:'Venezuela',dest:15600,ok:0,err:0,estado:'cola',aperturas:0,clics:0,conv:0,seg:[['Objetivo','Comunicación masiva'],['Perfil','Voluntariado'],['Base','Base histórica']]},
+  {id:4,base:'equipo',by:'Personas',fecha:'21/09/2026',hora:'15:32',canal:'email',objetivo:'Sé parte del Staff de Construcción de TECHO Venezuela',audiencia:'Coord. de gestión',paises:'Venezuela',dest:17,ok:17,err:0,estado:'culminado',aperturas:12,clics:5,conv:3,seg:[['Perfil','Coordinadores'],['Equipo','Gestión'],['Participaciones','5 o más']]},
+  {id:5,base:'equipo',by:'Personas',fecha:'21/09/2026',hora:'15:29',canal:'email',objetivo:'Voluntariado 2026',audiencia:'Coordinadores',paises:'Venezuela',dest:8,ok:8,err:0,estado:'culminado',aperturas:6,clics:3,conv:1,seg:[['Perfil','Coordinadores']]},
+  {id:6,base:'voluntariado',by:'Voluntariado',fecha:'03/09/2026',hora:'21:18',canal:'push',objetivo:'Construcción de módulos de emergencia',audiencia:'Todos',paises:'Venezuela',dest:50,ok:50,err:0,estado:'culminado',aperturas:31,clics:9,conv:2,seg:[['Perfil','Todos'],['Tipo de actividad','Construcción']]},
+  {id:7,base:'voluntariado',by:'Voluntariado',fecha:'03/09/2026',hora:'21:15',canal:'email',objetivo:'Construcción de módulos de emergencia',audiencia:'Todos',paises:'Venezuela',dest:11318,ok:0,err:11318,estado:'fallo',aperturas:0,clics:0,conv:0,seg:[['Perfil','Todos'],['Filtros','Sin filtros adicionales']]},
+  {id:8,base:'voluntariado',by:'Voluntariado',fecha:'03/09/2026',hora:'13:28',canal:'push',objetivo:'Construcción de módulos de emergencia',audiencia:'Todos',paises:'Venezuela',dest:49,ok:49,err:0,estado:'culminado',aperturas:28,clics:11,conv:4,seg:[['Perfil','Todos'],['Tipo de actividad','Construcción']]}
 ];
-let filter='todas';
+let filter='todas', baseF='todas';
+const BASES=[['todas','Todas las bases','ink-3'],['voluntariado','Voluntariado','celeste'],['corporativo','Voluntariado corporativo','violeta'],['socios','Socios','verde'],['alumni','Comunidad Alumni','amarillo'],['equipo','Equipos y coordinación','azul']];
+const BASE_L=Object.fromEntries(BASES.map(b=>[b[0],b[1]])), BASE_C=Object.fromEntries(BASES.map(b=>[b[0],b[2]]));
 
 const CANAL_ICON={
   email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>',
@@ -341,28 +364,31 @@ function metricCell(n,base,label){
 }
 
 function render(){
+  const ALL=ROWS; const RB=ALL.filter(r=>baseF==='todas'||r.base===baseF);
+  document.getElementById('bases').innerHTML=BASES.map(([k,l,c])=>`<button class="bchip${baseF===k?' on':''}" data-base="${k}" role="tab" aria-selected="${baseF===k}"><span class="vdot" style="background:var(--${c})"></span>${l}<span class="cnt">${k==='todas'?ALL.length:ALL.filter(r=>r.base===k).length}</span></button>`).join('');
+  document.querySelectorAll('.bchip').forEach(b=>b.onclick=()=>{baseF=b.dataset.base;filter='todas';render();});
   // KPIs
-  const enProceso=ROWS.filter(r=>r.estado==='proceso').length;
-  const detenidas=ROWS.filter(r=>r.estado==='detenido').length;
-  const finalizadas=ROWS.filter(r=>r.estado==='culminado');
+  const enProceso=RB.filter(r=>r.estado==='proceso').length;
+  const detenidas=RB.filter(r=>r.estado==='detenido').length;
+  const finalizadas=RB.filter(r=>r.estado==='culminado');
   const totEnt=finalizadas.reduce((s,r)=>s+r.ok,0);
   const totAp=finalizadas.reduce((s,r)=>s+r.aperturas,0);
   const totCl=finalizadas.reduce((s,r)=>s+r.clics,0);
   document.getElementById('kpis').innerHTML=`
-    <div class="kpi"><div class="kpi__label"><span class="dot" style="background:var(--celeste)"></span>Comunicaciones</div><div class="kpi__val tnum">${ROWS.length}</div><div class="kpi__sub">en el historial</div></div>
+    <div class="kpi"><div class="kpi__label"><span class="dot" style="background:var(--celeste)"></span>Comunicaciones</div><div class="kpi__val tnum">${RB.length}</div><div class="kpi__sub">en el historial</div></div>
     <div class="kpi"><div class="kpi__label"><span class="dot" style="background:var(--celeste)"></span>En proceso</div><div class="kpi__val tnum">${enProceso}</div><div class="kpi__sub">${detenidas} detenida(s)</div></div>
     <div class="kpi"><div class="kpi__label"><span class="dot" style="background:var(--amarillo)"></span>Tasa de apertura</div><div class="kpi__val tnum">${pct(totAp,totEnt)}%</div><div class="kpi__sub">prom. de finalizadas</div></div>
     <div class="kpi"><div class="kpi__label"><span class="dot" style="background:var(--verde)"></span>Tasa de clic</div><div class="kpi__val tnum">${pct(totCl,totEnt)}%</div><div class="kpi__sub">prom. de finalizadas</div></div>`;
 
   // tabs
-  const counts={todas:ROWS.length};
-  ['proceso','detenido','cola','culminado','fallo'].forEach(e=>counts[e]=ROWS.filter(r=>r.estado===e).length);
+  const counts={todas:RB.length};
+  ['proceso','detenido','cola','culminado','fallo'].forEach(e=>counts[e]=RB.filter(r=>r.estado===e).length);
   const TABDEF=[['todas','Todas'],['proceso','En proceso'],['detenido','Detenidas'],['cola','En cola'],['culminado','Culminadas'],['fallo','Fallidas']];
   document.getElementById('tabs').innerHTML=TABDEF.map(([k,l])=>`<button class="tab ${filter===k?'on':''}" data-tab="${k}">${l}<span class="cnt">${counts[k]||0}</span></button>`).join('');
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{filter=t.dataset.tab;render();});
 
   // filas
-  const list=ROWS.filter(r=>filter==='todas'||r.estado===filter).sort((a,b)=>ORDER[a.estado]-ORDER[b.estado]);
+  const list=RB.filter(r=>filter==='todas'||r.estado===filter).sort((a,b)=>ORDER[a.estado]-ORDER[b.estado]);
   const tb=document.getElementById('tbody');
   tb.innerHTML=list.map(r=>{
     const pend=Math.max(0,r.dest-r.ok-r.err);
@@ -382,12 +408,12 @@ function render(){
     return `<tr>
       <td class="fecha">${r.fecha}<small>${r.hora}</small></td>
       <td><span class="canal canal--${r.canal}">${CANAL_ICON[r.canal]}${CANAL_NAME[r.canal]}</span></td>
-      <td><div class="obj"><b>${r.objetivo}</b><div class="obj-tags"><span class="otag">${r.audiencia}</span><span class="otag">${r.paises}</span></div></div></td>
+      <td><div class="obj"><b>${r.objetivo}</b><div class="obj-tags"><span class="otag otag--base" style="--bc:var(--${BASE_C[r.base]})">${BASE_L[r.base]}</span><span class="otag">${r.audiencia}</span><span class="otag">${r.paises}</span></div><small class="obj-by">Enviada por ${r.by}${r.costo?` · WhatsApp US$ ${r.costo.toFixed(2)}`:''}</small></div></td>
       <td><span class="estado estado--${est.cls}">${est.ico}${est.label}</span></td>
       <td><div class="prog"><div class="prog__bar"><div class="prog__ok" style="width:${okW}%"></div><div class="prog__err" style="width:${errW}%"></div><div class="prog__pend" style="width:${penW}%"></div></div>${progNums}</div></td>
       <td class="col-r">${r.estado==='cola'||r.estado==='fallo'?'<div class="metric"><b class="dash">—</b></div>':`<div class="metric"><b>${nf(r.aperturas)}</b><small>${pct(r.aperturas,r.ok)}% ${apLabel}</small></div>`}</td>
       <td class="col-r">${r.estado==='cola'||r.estado==='fallo'?'<div class="metric"><b class="dash">—</b></div>':`<div class="metric"><b>${nf(r.clics)}</b><small>${pct(r.clics,r.ok)}% CTR</small></div>`}</td>
-      <td class="col-r"><div class="metric"><b>${nf(r.conv)}</b><small>${pct(r.conv,r.ok)}% se inscribió</small></div></td>
+      <td class="col-r"><div class="metric"><b>${nf(r.conv)}</b><small>${r.convL==='—'?'no aplica':`${pct(r.conv,r.ok)}% ${r.convL||'se inscribió'}`}</small></div></td>
       <td><div class="rowact">${act}</div></td>
     </tr>`;
   }).join('');

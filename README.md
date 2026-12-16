@@ -10,8 +10,9 @@ Prototipo navegable del módulo de **Comunicaciones** de la plataforma de TECHO,
 |---|---|---|
 | `index.html` | **Nueva comunicación** | Segmentador de audiencia con alcance en vivo, envío gradual y (en WhatsApp) calculadora de costo + pago con Stripe. |
 | `comunicaciones-enviadas.html` | **Comunicaciones enviadas** | Historial con estado de envío (en proceso, detenido, culminado, en cola, falló), métricas de apertura/clic y panel de detalle por comunicación. |
+| `corporativos.html` | **Voluntariado corporativo** | Actividades corporativas con registro por QR (nombre, correo y teléfono + preguntas propias con el constructor de Campañas), listado de actividad que une inscritos + corporativos, embudo de interesados → socios como lista tipo CRM (vistas guardadas, columnas de seguimiento, acciones en bloque), y resultados por empresa. |
 
-Se navega entre ambas desde el menú lateral (Comunicaciones → Nueva comunicación / Comunicaciones enviadas).
+Se navega desde el menú lateral: Comunicaciones → Nueva comunicación / Comunicaciones enviadas, y Personas → Voluntariado corporativo / Comunidad Alumni. En el segmentador, el primer paso "¿A quién le escribes?" separa Voluntariado, Voluntariado corporativo o Ambas; el historial se filtra por base.
 
 ## Cómo verlo
 
@@ -24,6 +25,7 @@ Se navega entre ambas desde el menú lateral (Comunicaciones → Nueva comunicac
 2. ¿El flujo de **costo + pago de WhatsApp** tiene sentido para su operación?
 3. ¿Los **estados de envío** y las **métricas** (aperturas, clics, conversión, rebotes) son las que necesitan ver?
 4. ¿Falta algún dato en el **registro de segmentación** o en el **dashboard de resultados**?
+5. ¿El recorrido **corporativo → socio** (registro por QR, pregunta en la evaluación, invitación, acompañamiento) calza con cómo trabajan con empresas?
 
 Feedback: [completar con canal — mail / issue de GitHub / formulario].
 
