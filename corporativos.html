@@ -462,6 +462,19 @@
   .fp__consent input{margin-top:2px;accent-color:#0092DD}
   .fp__submit{width:100%;border:none;background:#0092DD;color:#fff;border-radius:10px;padding:13px;font-family:var(--font-display);font-size:16px;font-weight:600}
   .fp__submit:hover{background:#005CA9}
+  .fp__done{text-align:center;padding:18px 6px 6px}
+  .fp__ok{width:64px;height:64px;border-radius:50%;background:#e2f4ea;color:#2FAC66;display:grid;place-items:center;font-size:32px;font-weight:700;margin:0 auto 14px}
+  .fp__done h3{font-family:var(--font-display);font-size:22px;margin:0 0 8px;color:#12303f}
+  .fp__done p{color:#4a6070;font-size:14px;margin:0 auto 14px;max-width:46ch}
+  .fp__hl{background:#fdf3d6;border-radius:10px;padding:10px 12px;color:#12303f!important}
+  .fp__sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left;background:#f4f7fa;border-radius:10px;padding:12px 14px;margin:6px 0 16px}
+  .fp__sum span{display:block;font-size:11px;color:#7f94a3;text-transform:uppercase;letter-spacing:.04em}
+  .fp__sum b{font-size:13.5px;color:#12303f}
+  @media (max-width:560px){.fp__sum{grid-template-columns:1fr}}
+  .fp__acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .fp__btn{border:1.5px solid #0092DD;background:#fff;color:#005CA9;border-radius:10px;padding:10px 16px;font-weight:600;font-family:var(--font-display)}
+  .fp__btn--wa{background:#2FAC66;border-color:#2FAC66;color:#fff}
+  .fp__again{border:none;background:none;color:#0092DD;font-weight:600;margin-top:6px;cursor:pointer}
   .fp__foot{text-align:center;font-size:11.5px;color:#6b7c88;margin:10px 0 0}
   @media (max-width:560px){.fp__card{margin:-40px 10px 16px}.fp__hero{height:160px}}
   .d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
@@ -695,7 +708,7 @@
 <div class="app">
   <aside class="nav">
     <div class="nav__brand">
-      <span style="font-family:var(--font-display);font-weight:700;font-size:26px;letter-spacing:.02em;color:#fff;display:inline-flex;align-items:center;gap:1px">TECH<span style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px">O<svg viewBox="0 0 24 24" width="11" height="11" style="position:absolute;top:5px" fill="none" stroke="var(--amarillo)" stroke-width="3"><path d="M4 13L12 5l8 8"/></svg></span></span>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAToAAABLCAMAAADXlbu+AAAAM1BMVEVHcEz////LLa3///////////////////////////8Akt3z8/Pk6Ora29zMzMxmuuWtwcvWBVHCAAAACnRSTlMAQf//vx2cYX/ffZDkHgAABZlJREFUeNrt3O2WoyAMAFA5GkIG7c77P+1qO21VCAaM0P3gd630GigEsOs+o4BBOxD1cyEaLBr4gEoc1AEwu5iyKw1fY3uv7rYMjqu5EX6t8PbPb41UgpJ8kUofFnevWfaVyFSZvYCiFcfdpyzzy4bd50ym2/MRIndRgdyjsqZMfBcZ7uAB2BDP7X+bMCiQhxuSdSAm/lvSHcJF8bTpDuAeeB9Gh2XX6dKBFdWB8IPoYBBfSHAZHcp/NHwKnSn+h1GkE4Zc7AG2o3Mlt9Smyx0kuE+gs9kXkz5d/vDKtaezBTd9tRctOuDuNH79EgR/G7oSuXfcKdEl5L5kdg3oXN+fsdOhS8ol7FxLOuxLi9WjY/u5h1zCDk/NYQvpMP24pd+gQnckl7Az78nQroRfanefeEzKTThbSZefuTz7rJY0DxqDaPnBMijRuUM53o74ZEovy0yY2M86LkylyRpBOoWU6IxAjrez4jSUE9LJsonS7FIsNfDIYCjQkUSOtzNN6Kw8qbOfJQ2g9Q/rZHKsHdtkr6SDrL7DrKoyGLXZBEjlWDvXgM6KkpnhEGKd8zlNZ8VynB33tC+kg5w+952Z2rbos3SQIcfZuep0mCn3sNvF5Vk6myPH2DFhdyEd8fkQfuFAO8FOWXKMHVamg4zRpXxkmElnMuXidkNlOit7dtfS2Vy5uB3UpaP85qpPly8XtcOqdCAelV9IZwrkYnZDVTqjEnQn6WyJXMSONOkg9zejDh0JYxyj2ylkchE7UKQjGy3IbgIBHTrmxhSnozK50A4V6Q5TgyRraIVpK1meFErlAjtbgQ6ZRKBrQWeK5fZ2NelA5f/1JB2Wy+3sqCEdtKBzJ+S2djXpTElq9Eq6r/wypev/V9Oth3W/8um+x/909zLd7mWaDhC/bz9luk3jP0u3vXh6yE1TuodbyU1vu4Z00J6uH+9yo4zuLjdN/h/9h93nqcdFTkb3IzeNvjkdfgJd72c5PwrofuTG5fPcZKjWRMy2oAvXdPwsJ6B7xdxSfJ3ZxDuJTio5J2263ntB1D1j7lG8j7OU0h02QHtR5sTIVt+QW9Tx/SHdJubmMJ3tTM1UJ+rM/5VTnYJlnXU/d4+5pUBNOviELDEW0e1jznvVLHH+sk6LtQkooHsE3SbmvG27mDg0oMtewX5F3TrmvDd16fL/WS6gcwVRF8RcvL1W3TjRYPUfCuk2MRdvr1fSufydE2j3u8jO7jkZSujGTcz5vvp2Hcjer4N9cBr1LJ3Jp3u21qcdd88rtyaGHQ1JhoKkejKR8ul2Mcd10pduiKU+p83a2KdO02Eu3a6f6z119eli/2+EiW2JkY2z57dhDyV0q5hjB6TXbv6PDauGWFXAMbuOz9OFvd3BgsQ25vicz6V0TMIlODgRfXsGaR10Ciay/jtSpu/3/Osdcz7RxZTSOUiXruPn34vA6406wL91ROm0Thj7/jZb3VZlmtYT13XMJQby2qnO3ZQ1dfaZlpLK/SlFXaTys90a7habtz7kbFefzvHD+ZysqcrJRIzY3bZ2kTnEIkfQjq74QCxp/U3E+w0fwkViLjn/uZyuNEWOnSJdZD7md3JPuPE9KjmYOV5PV2aHnSodsHabxOa2tR7kKyrQldhhp0vH2oXrELLWWokuu78j02nTRfu7qbifq0aX+X6WdaUVX0zkInZTcczVost6n5LVPJmYfoB+KhjPVaabGy1lN1ZtusgD9PGYI8kaVDU6WeAFx9uVX/0XBJ4fg/ycJydaCqhHJ8ELD2mrv3AyiP59zAnhxLdUoVvwKCPiztAlWhwOod0r5sRwy7srN4U7mw92yCvsIX9kXmpiDZMB3X6tOfc7ok/wNYcgW3pGoVYxbqAtG1avMuCKb5Gj+bFA9ycUWF5K5NzyciJoWQfnrJ2rcViJ30aw/FZMNTrhAAAAAElFTkSuQmCC" alt="TECHO" style="height:32px;width:auto;display:block">
     </div>
     <div class="nav__user">
       <div class="nav__avatar">VE</div>
@@ -802,7 +815,7 @@
                   <label class="fld"><span>Fecha de la jornada</span><input type="date" id="fFecha" value="2026-10-18" /></label>
                   <label class="fld"><span>Cupo esperado</span><input type="number" id="fCupo" value="60" min="1" /></label>
                   <label class="fld"><span>Hora de inicio</span><input type="time" id="fHora" value="07:00" /></label>
-                  <label class="fld"><span>Duración de la jornada (horas)</span><input type="number" id="fDur" value="8" min="1" max="24" step="0.5" /></label>
+                  <label class="fld"><span>Hora aprox. de fin</span><input type="time" id="fFin" value="15:00" /><input type="hidden" id="fDur" value="8" /></label>
                 </div>
                 <div class="fsec">
                   <label class="fld"><span>Descripción · mensaje de bienvenida</span><textarea id="fBienv" rows="4">¡Bienvenido/a! Gracias por sumarte al Voluntariado Corporativo con TECHO. Antes de la jornada necesitamos algunos datos para organizar los equipos de trabajo, cuidar tu seguridad y que vivas una experiencia significativa. Tus datos se tratan con confidencialidad y solo se usan para organizar la actividad.</textarea></label>
@@ -1270,19 +1283,46 @@ function renderFP(){
       <header class="fp__hd">
         <div class="fp__pills"><span class="fp__pill">Voluntariado corporativo · ${esc(emp)}</span><span class="fp__pill fp__pill--y">Inscripciones abiertas · Quedan ${cupo} cupos</span></div>
         <h2>${esc(act.split(' · ')[0])}</h2>
-        <div class="fp__meta"><span>${f[2]}.${f[1]}.${f[0]}</span><span>${esc(document.getElementById('fHora').value||'07:00')} · ${esc(document.getElementById('fDur').value||8)} h</span><span>${esc(city||'Por confirmar')}</span></div>
+        <div class="fp__meta"><span>${f[2]}.${f[1]}.${f[0]}</span><span>${esc(document.getElementById('fHora').value||'07:00')} a ${esc(document.getElementById('fFin').value||'15:00')} aprox.</span><span>${esc(city||'Por confirmar')}</span></div>
       </header>
       <div class="fp__bd">
         <h3>Información</h3>
         <p class="fp__intro">${esc(bienv).replace(/\n/g,'<br>')}</p>
         ${secs.map(sx=>`<h4 class="fp__sec">${sx.name}</h4><div class="fp__group">${sx.items.map(fpField).join('')}</div>`).join('')}
         <label class="fp__consent"><input type="checkbox" checked> Acepto que TECHO me contacte por correo y WhatsApp sobre actividades y formas de colaborar.</label>
-        <button type="button" class="fp__submit">¡Estoy listo/a!</button>
+        <button type="button" class="fp__submit" data-fpdone="reg">¡Estoy listo/a!</button>
         <p class="fp__foot">Sin crear cuenta · Tus datos se usan solo para organizar la actividad y en caso de emergencia.</p>
       </div>
     </article>`;
 }
 const fpModal=document.getElementById('fpModal');
+/* confirmación al enviar el registro o la evaluación (vista previa) */
+document.getElementById('fpPage').addEventListener('click',e=>{
+  const b=e.target.closest('[data-fpdone]');if(!b)return;
+  const card=b.closest('.fp__card');if(!card)return;
+  const nom=(card.querySelector('.fpf__in')?.value||'').trim().split(' ')[0];
+  const act=(document.getElementById('fActividad').value||'').split(' · ')[0];
+  const f=document.getElementById('fFecha').value.split('-');
+  const ini=document.getElementById('fHora').value||'07:00',fin=document.getElementById('fFin').value||'15:00';
+  const wa=(document.getElementById('fWa').value||'').trim(), conf=(document.getElementById('fConf').value||'').trim();
+  const bd=card.querySelector('.fp__bd');
+  if(b.dataset.fpdone==='reg'){
+    bd.innerHTML=`<div class="fp__done" data-kind="reg"><div class="fp__ok">✓</div><h3>¡Listo${nom?', '+esc(nom):''}! Ya estás inscrito/a</h3>
+      <p>${conf?esc(conf).replace(/\n/g,'<br>'):'Te enviamos la confirmación a tu correo con todos los detalles de la jornada.'}</p>
+      <div class="fp__sum"><div><span>Actividad</span><b>${esc(act)}</b></div><div><span>Fecha</span><b>${f[2]}.${f[1]}.${f[0]}</b></div><div><span>Horario</span><b>${esc(ini)} a ${esc(fin)} aprox.</b></div></div>
+      <div class="fp__acts">${wa?'<button type="button" class="fp__btn fp__btn--wa">Unirme al grupo de WhatsApp</button>':''}<button type="button" class="fp__btn">Agregar a mi calendario</button></div>
+      <p class="fp__foot">El día de la jornada te llegará un enlace para evaluar la experiencia. Sin crear cuenta.</p>
+      <button type="button" class="fp__again" data-fpagain>← Volver al formulario</button></div>`;
+  }else{
+    const socio=!!card.querySelector('.tg.on[data-socio]');
+    bd.innerHTML=`<div class="fp__done" data-kind="eval"><div class="fp__ok">✓</div><h3>¡Gracias${nom?', '+esc(nom):''} por tu evaluación!</h3>
+      <p>Tus respuestas nos ayudan a mejorar cada jornada con las comunidades.</p>
+      ${socio?'<p class="fp__hl">Nos contaste que quieres seguir colaborando: alguien del equipo de TECHO te va a escribir en los próximos días para contarte cómo ser socio/a.</p>':''}
+      <button type="button" class="fp__again" data-fpagain>← Volver a la evaluación</button></div>`;
+  }
+  card.scrollIntoView({block:'start'});fpModal.querySelector('.fp__wrap').scrollTop=0;
+});
+document.getElementById('fpPage').addEventListener('click',e=>{if(!e.target.closest('[data-fpagain]'))return;const k=e.target.closest('.fp__done')?.dataset.kind;if(k==='reg')renderFP();else renderEvalFP(fpModal.querySelector('.fp__bar span').textContent.includes('general')?'general':undefined);fpModal.querySelector('.fp__wrap').scrollTop=0;});
 document.getElementById('btnVerForm').addEventListener('click',()=>{renderFP();fpModal.hidden=false;fpModal.querySelector('.fp__wrap').scrollTop=0;document.body.style.overflow='hidden';});
 fpModal.addEventListener('click',e=>{if(e.target.closest('[data-fpclose]')){fpModal.hidden=true;document.body.style.overflow='';}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!fpModal.hidden){fpModal.hidden=true;document.body.style.overflow='';}});
@@ -1394,7 +1434,7 @@ function renderEvalFP(mode){
         <div class="fp__known fp__known--nf" id="fpNotFound" hidden><b>No hay problema</b><small>Déjanos tu nombre y apellido. El equipo une tu respuesta a tu registro desde el listado de Inscritos.</small><input class="fpf__in" placeholder="Nombre y apellido"></div>
         <div id="fpQs" hidden>`:`<div class="fp__known"><b>Ya tenemos tus datos del registro</b><span>${esc(who)} · ${esc(c.emp)} · ${esc(city)} · ${esc(c.fecha)}</span><small>Solo te pedimos tu opinión. Te toma unos 3 minutos.</small></div><div id="fpQs">`}
         ${EVAL.map(sx=>`<h4 class="fp__sec">${sx.sec}</h4><div class="fp__group">${sx.items.map(it=>`<div class="fpf"><label class="fpf__l">${esc(it.q)}${it.opcional?'':' <i>*</i>'}</label>${it.help?`<small>${esc(it.help)}</small>`:''}${evCtl(it)}</div>`).join('')}</div>`).join('')}
-        <button type="button" class="fp__submit">Enviar mi evaluación</button>
+        <button type="button" class="fp__submit" data-fpdone="eval">Enviar mi evaluación</button>
         <p class="fp__foot">Tus respuestas quedan unidas a tu registro de esta actividad.</p>
         </div>
       </div>
@@ -1433,11 +1473,13 @@ let isNew=false;
 function setDTab(t){document.querySelectorAll('.dtab').forEach(b=>b.classList.toggle('on',b.dataset.dtab===t));document.querySelectorAll('[data-dpanel]').forEach(p=>p.hidden=p.dataset.dpanel!==t);
   document.getElementById('saveBar').hidden=t==='inscritos';if(t==='evaluacion')renderEval();}
 document.getElementById('dtabs').addEventListener('click',e=>{const b=e.target.closest('.dtab');if(!b||b.disabled)return;setDTab(b.dataset.dtab);if(b.dataset.dtab==='inscritos')renderList();});
+function addH(h,d){const[a,b]=(h||'07:00').split(':').map(Number);const m=Math.round(a*60+b+(+d||8)*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function durH(i,f){const t=x=>{const[a,b]=x.split(':').map(Number);return a*60+b;};let d=t(f)-t(i);if(d<=0)d+=1440;return Math.round(d/30)/2;}
 function fillForm(c){
   const fe=document.getElementById('fEmpresa'),fa=document.getElementById('fActividad');
   fe.value=c?c.emp:EMPRESAS[0];fa.value=c?c.act:ACTS[0];
   document.getElementById('fCupo').value=c?c.cupo:60;
-  document.getElementById('fHora').value=c?c.hIni:'07:00';document.getElementById('fDur').value=c?c.dur:8;
+  document.getElementById('fHora').value=c?c.hIni:'07:00';document.getElementById('fDur').value=c?c.dur:8;document.getElementById('fFin').value=c?(c.hFin||addH(c.hIni,c.dur)):'15:00';
   document.getElementById('fFecha').value=c?c.fecha.split('/').reverse().join('-'):'2026-10-18';
   document.getElementById('fBienv').value=c?c.bienv:DEF_BIENV;
   document.getElementById('fWa').value=c?c.wa:'';document.getElementById('fConf').value=c?c.conf:'';
@@ -1465,7 +1507,7 @@ function closeDetail(){document.querySelector('[data-view="detalle"]').hidden=tr
 document.getElementById('btnNueva').onclick=()=>openDetail(null,'general');
 document.getElementById('btnCancelar').onclick=closeDetail;
 document.getElementById('btnBack').addEventListener('click',closeDetail);
-function readForm(c){const f=document.getElementById('fFecha').value.split('-');c.emp=document.getElementById('fEmpresa').value;c.act=document.getElementById('fActividad').value;c.fecha=`${f[2]}/${f[1]}/${f[0]}`;c.cupo=+document.getElementById('fCupo').value||0;c.hIni=document.getElementById('fHora').value||'07:00';c.dur=+document.getElementById('fDur').value||8;c.bienv=document.getElementById('fBienv').value;c.wa=document.getElementById('fWa').value.trim();c.conf=document.getElementById('fConf').value;c.pregs=PREGS;}
+function readForm(c){const f=document.getElementById('fFecha').value.split('-');c.emp=document.getElementById('fEmpresa').value;c.act=document.getElementById('fActividad').value;c.fecha=`${f[2]}/${f[1]}/${f[0]}`;c.cupo=+document.getElementById('fCupo').value||0;c.hIni=document.getElementById('fHora').value||'07:00';c.hFin=document.getElementById('fFin').value||addH(c.hIni,8);c.dur=durH(c.hIni,c.hFin);c.bienv=document.getElementById('fBienv').value;c.wa=document.getElementById('fWa').value.trim();c.conf=document.getElementById('fConf').value;c.pregs=PREGS;}
 document.getElementById('btnCrear').onclick=()=>{
   if(isNew){const c={reg:0,asis:0,eval:0,socio:0,estado:'abierta'};readForm(c);CAMPS.unshift(c);curCamp=c;isNew=false;renderHead();renderCamps();openQR(true);toast('Actividad corporativa creada: el QR y el enlace ya están listos');}
   else{readForm(curCamp);renderHead();renderCamps();toast('Cambios guardados');}
