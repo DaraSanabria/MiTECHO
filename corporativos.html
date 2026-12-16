@@ -288,6 +288,9 @@
   .sum-op{display:grid;place-items:center;font-family:var(--font-display);font-size:20px;color:var(--ink-3);font-weight:600}
   .origen{display:inline-block;font-size:11.5px;font-weight:600;border-radius:7px;padding:3px 9px;background:var(--surface-sunken);color:var(--ink-2)}
   .origen--corp{background:var(--violeta-soft);color:var(--violeta)}
+  .simbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-4px 0 10px}
+  .badge-new{display:inline-block;font-size:10.5px;font-weight:700;background:var(--verde-soft);color:var(--verde);border-radius:20px;padding:2px 8px;margin-left:4px;vertical-align:middle}
+  tr.row-new td{background:color-mix(in srgb,var(--verde-soft) 55%,transparent)}
   .yes{color:var(--verde);font-weight:600;font-size:12.5px}
   .no{color:var(--coral);font-weight:600;font-size:12.5px}
   .estado--socio{background:var(--amarillo-soft);color:#94700a}
@@ -925,7 +928,7 @@
                   <div class="bar"><div class="merge-note" id="mergeNote"></div></div>
                   <div class="sumrow" id="sumrow"></div>
                   <div class="hours" id="hoursBox"></div>
-                  <p class="note" style="margin:-4px 0 10px">Vista de muestra: se listan algunas personas de cada origen.</p>
+                  <div class="simbar" id="simBar"><p class="note" style="margin:0">Vista de muestra: se listan algunas personas de cada origen.</p><button class="btn btn--sm" id="btnSimIns" type="button">＋ Simular inscripciones por QR</button></div>
                   <div class="table-wrap">
                     <table>
                       <thead><tr><th>Persona</th><th>Origen</th><th>Contacto</th><th>Asistencia</th><th class="col-r">Horas</th><th>Evaluación</th><th>¿Quiere ser socio?</th></tr></thead>
@@ -1307,6 +1310,13 @@ document.getElementById('fpPage').addEventListener('click',e=>{
   const wa=(document.getElementById('fWa').value||'').trim(), conf=(document.getElementById('fConf').value||'').trim();
   const bd=card.querySelector('.fp__bd');
   if(b.dataset.fpdone==='reg'){
+    const ins=[...card.querySelectorAll('.fpf__in')].map(i=>(i.value||'').trim());
+    if(curCamp&&!isNew&&curCamp.estado==='abierta'){
+      curCamp.sim=curCamp.sim||[];curCamp.sim.forEach(x=>x.nuevo=false);
+      curCamp.sim.unshift({n:[ins[0],ins[1]].filter(Boolean).join(' ')||'Persona de prueba',emp:curCamp.emp,ts:'recién',nuevo:true,mail:ins[2],tel:ins[3]});
+      curCamp.reg=Math.max(curCamp.reg||0,curCamp.sim.length);renderList();updInscCnt();
+      setTimeout(()=>toast('Listo: '+(ins[0]||'la persona')+' ya aparece en la pestaña Inscritos'),300);
+    }
     bd.innerHTML=`<div class="fp__done" data-kind="reg"><div class="fp__ok">✓</div><h3>¡Listo${nom?', '+esc(nom):''}! Ya estás inscrito/a</h3>
       <p>${conf?esc(conf).replace(/\n/g,'<br>'):'Te enviamos la confirmación a tu correo con todos los detalles de la jornada.'}</p>
       <div class="fp__sum"><div><span>Actividad</span><b>${esc(act)}</b></div><div><span>Fecha</span><b>${f[2]}.${f[1]}.${f[0]}</b></div><div><span>Horario</span><b>${esc(ini)} a ${esc(fin)} aprox.</b></div></div>
@@ -1570,14 +1580,27 @@ function buildList(act,open){
   const cuenta=Array.from({length:14+Math.floor(rnd()*8)},()=>({n:persona(),o:'cuenta',as:open?null:rnd()<.9,ev:open?false:rnd()<.6,so:rnd()<.12}));
   const corp=camps.flatMap(c=>Array.from({length:Math.min(c.reg,9)},()=>{const early=rnd()<.12;return {n:persona(),o:'corp',emp:c.emp,as:true,h:early?c.dur-3:c.dur,early,ev:rnd()<.8,so:rnd()<.3};}));
   const durA=(CAMPS.find(c=>c.act===act)||{dur:8}).dur;cuenta.forEach(r=>{r.h=r.as?durA:0;});
+  if(open&&curCamp&&curCamp.act===act){
+    const c=curCamp; if(!c.sim){c.sim=Array.from({length:Math.min(c.reg||0,11)},(_,k)=>({n:persona(),emp:c.emp,ts:`hace ${k*3+2} h`}));}
+    const simRows=c.sim.map(x=>({n:x.n,o:'corp',emp:x.emp,as:null,ev:false,so:false,sim:true,ts:x.ts,nuevo:x.nuevo,mail:x.mail,tel:x.tel}));
+    return {rows:[...simRows,...cuenta.slice(0,8)],nCuenta:cuenta.length,nCorp:c.sim.length,dup:0,camps:c.sim.length?[c]:[]};
+  }
   const totalCorp=camps.reduce((a,c)=>a+c.reg,0);
   const dup=camps.length?2:0;
   return {rows:[...corp.slice(0,6),...cuenta.slice(0,8),...corp.slice(6)],nCuenta:cuenta.length+dup,nCorp:totalCorp,dup,camps};
 }
+function updInscCnt(){const L=buildList(curCamp.act,curCamp.estado==='abierta');document.getElementById('cntInsc').textContent=nf(L.nCuenta+L.nCorp-L.dup);}
+document.getElementById('btnSimIns').addEventListener('click',()=>{
+  if(!curCamp)return;const c=curCamp;c.sim=c.sim||[];const k=3+Math.floor(Math.random()*3);
+  c.sim.forEach(x=>x.nuevo=false);
+  for(let i=0;i<k;i++)c.sim.unshift({n:persona(),emp:c.emp,ts:'recién',nuevo:true});
+  c.reg=Math.max(c.reg||0,c.sim.length);renderList();updInscCnt();toast(k+' personas de '+c.emp+' se registraron por el QR');
+});
 function renderList(){
   document.getElementById('inscEmpty').hidden=!!curCamp;document.getElementById('inscBody').hidden=!curCamp;
   if(!curCamp)return;
   const open=curCamp.estado==='abierta';
+  document.getElementById('btnSimIns').hidden=!open;
   const L=buildList(curCamp.act,open);
 
   const total=L.nCuenta+L.nCorp-L.dup;
@@ -1596,9 +1619,9 @@ function renderList(){
     <button class="btn btn--sm" id="hoursDl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Reporte de horas por empresa</button>`;
   const hd=document.getElementById('hoursDl');if(hd)hd.onclick=()=>toast('Reporte de horas por empresa listo para enviar a cada aliada (demo)');
   document.getElementById('mergeNote').innerHTML=L.dup?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7h8M8 12h8M8 17h5"/><circle cx="18" cy="17" r="3"/></svg>${L.dup} personas se registraron por QR y también tenían cuenta: se unieron por correo o teléfono.`:open?'Todavía no hay registros corporativos: se suman cuando escaneen el QR el día de la jornada.':'Esta actividad no tiene registros corporativos.';
-  document.getElementById('tbList').innerHTML=L.rows.map(r=>`<tr><td><b>${r.n}</b></td>
+  document.getElementById('tbList').innerHTML=L.rows.map(r=>`<tr${r.nuevo?' class="row-new"':''}><td><b>${esc(r.n)}</b>${r.nuevo?' <span class="badge-new">Nuevo</span>':''}${r.sim?`<small class="muted" style="display:block">Registro por QR · ${r.ts}</small>`:''}</td>
     <td>${r.o==='corp'?`<span class="origen origen--corp">Corporativo · ${r.emp}</span>`:'<span class="origen">Cuenta</span>'}</td>
-    <td class="muted">${r.o==='corp'?'Correo · Teléfono':'Perfil completo'}</td>
+    <td class="muted">${r.mail||r.tel?esc([r.mail,r.tel].filter(Boolean).join(' · ')):r.o==='corp'?'Correo · Teléfono':'Perfil completo'}</td>
     <td>${r.as==null?'<span class="muted">Por confirmar</span>':r.as?'<span class="yes">Asistió</span>':'<span class="no">No asistió</span>'}</td>
     <td class="col-r tnum">${r.as?`<b>${r.h} h</b>${r.early?'<small class="early">se retiró antes</small>':''}`:'<span class="muted">—</span>'}</td>
     <td>${r.ev?'<span class="yes">Respondió</span>':'<span class="muted">Pendiente</span>'}</td>
